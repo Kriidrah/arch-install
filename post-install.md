@@ -18,6 +18,44 @@ zsh
 chsh -s /bin/zsh
 ```
 
+# DNS over HTTPS
+
+## Edit configuration
+
+```Zsh
+nvim /etc/dnscrypt-proxy/dnscrypt-proxy.toml
+
+server_names = ['cloudflare']
+dnscrypt_servers = false
+require_dnssec = true
+http3 = true
+```
+
+## Unmanaged /etc/resolv.conf
+
+```Zsh
+nvim /etc/NetworkManager/conf.d/dns.conf
+
+[main]
+dns=none
+```
+
+## Modify resolv.conf and coordinate with other local domain name resolvers
+
+```Zsh
+nvim /etc/resolv.conf
+
+nameserver ::1
+nameserver 127.0.0.1
+options edns0
+```
+
+## Enable dnscrypt-proxy service
+
+```Zsh
+systemctl enable --now dnscrypt-proxy.service
+```
+
 # Install paru
 
 ```Zsh
@@ -39,7 +77,7 @@ pacman -S --needed - < pkglist.txt
 # Enable various services, sockets and daemons
 
 ```Zsh
-systemctl enable --now bluetooth.service cronie.service cups.socket avahi-daemon.socket power-profiles-daemon seatd.service greetd.service ufw.service reflector.timer dnscrypt-proxy.service
+systemctl enable --now bluetooth.service cronie.service cups.socket avahi-daemon.socket power-profiles-daemon seatd.service greetd.service ufw.service reflector.timer
 ```
 
 # Uncomplicated Firewall
