@@ -12,7 +12,7 @@ timedatectl list-timezones
 timedatectl set-timezone <Area/Location>
 ```
 
-# Prepare the EFI system partition
+# Create and format the EFI system partition
 
 > [!NOTE]
 > If the disk from which you want to boot already has an EFI system partition, do not create another one, but use the existing partition instead.
@@ -20,17 +20,10 @@ timedatectl set-timezone <Area/Location>
 > [!WARNING]
 > When dual booting, make sure that your EFI system partition isn't too small (4 GiB or more).
 
-## Create an EFI system partition
-
 ```Zsh
 sgdisk -Z /dev/nvme0n1
 sgdisk -o /dev/nvme0n1
 sgdisk --new=1:0:+4GiB --typecode=1:EF00 --change-name=1:EFI /dev/nvme0n1
-```
-
-## Format the EFI system partition
-
-```Zsh
 mkfs.fat -F 32 /dev/nvme0n1p1
 ```
 
@@ -40,25 +33,17 @@ mkfs.fat -F 32 /dev/nvme0n1p1
 modprobe -a dm_crypt algif_skcipher
 ```
 
-# Prepare the rest of the partitions
-
 > [!NOTE]
 > If you want to create a shared partition.
 > Follow these instructions otherwise skip.
 
-## Create a shared partition
+# Create the shared partition
 
 ```Zsh
 sgdisk --new=3:0:+40GiB --typecode=3:E900 --change-name=3:VERACRYPT /dev/nvme0n1
-pacman -S veracrypt
-veracrypt -t --create-keyfile /mnt/etc/cryptsetup-keys.d/shared.key
-chmod 600 /mnt/etc/cryptsetup-keys.d/shared.key
-veracrypt -t --non-interactive --encryption=AES --filesystem=none --hash=BLAKE2b-512 --keyfile="/mnt/etc/cryptsetup-keys.d/shared.key" --password="" --size=max --volume-type=normal -c /dev/nvme0n1p6
-cryptsetup open --type tcrypt --key-file /dev/null --key-file /mnt/etc/cryptsetup-keys.d/shared.key /dev/nvme0n1p6 shared
-mkfs.exfat /dev/mapper/shared
 ```
 
-## Create the LUKS partition
+# Create the LUKS partition
 
 ```Zsh
 sgdisk --new=2:0:0 --typecode=2:8309 --change-name=2:LUKS /dev/nvme0n1
@@ -86,55 +71,19 @@ lvcreate -L 60GiB -n cryptroot vg0
 lvcreate -l 100%FREE -n crypthome vg0
 ```
 
-# Prepare the LUKS containers
-
-## Create the root LUKS container
+# Create and format the root partition
 
 ```Zsh
 cryptsetup luksFormat --pbkdf pbkdf2 /dev/vg0/cryptroot
-```
-
-## Open the root LUKS container
-
-```Zsh
 cryptsetup open /dev/vg0/cryptroot root
-```
-
-## Create a keyfile
-
-```Zsh
-dd bs=512 count=4 if=/dev/random iflag=fullblock | install -m 600 /dev/stdin /mnt/etc/cryptsetup-keys.d/home.key
-```
-
-## Create the home LUKS container
-
-```Zsh
-cryptsetup luksFormat /dev/vg0/crypthome /mnt/etc/cryptsetup-keys.d/home.key
-```
-
-## Open the home LUKS container
-
-```Zsh
-cryptsetup -d /etc/cryptsetup-keys.d/home.key open /dev/vg0/crypthome home
-```
-
-# Format the partitions
-
-```Zsh
 mkfs.btrfs /dev/mapper/root
-mkfs.btrfs /dev/mapper/home
 ```
-
-> [!NOTE]
-> Mount /mnt/shared only if you created a shared partition
 
 # Mount the file systems
 
 ```Zsh
 mount /dev/mapper/root /mnt
-mount --mkdir /dev/mapper/home /mnt/home
 mount --mkdir /dev/nvme0n1p1 /mnt/efi
-mount --mkdir /dev/mapper/shared /mnt/shared
 ```
 
 # Install essential packages
@@ -143,6 +92,32 @@ mount --mkdir /dev/mapper/shared /mnt/shared
 
 ```Zsh
 pacstrap -K /mnt base linux linux-firmware intel-ucode NetworkManager wpa_supplicant man-db man-pages texinfo grub os-prober efibootmgr sudo reflector cryptsetup lvm2 veracrypt btrfs-progs exfatprogs git libpwquality dnscrypt-proxy mesa vulkan-intel intel-media-driver zsh zsh-completions zsh-autosuggestions neovim
+```
+
+# Create, format, mount the home partition
+
+```Zsh
+dd bs=512 count=4 if=/dev/random iflag=fullblock | install -m 600 /dev/stdin /mnt/etc/cryptsetup-keys.d/home.key
+cryptsetup luksFormat /dev/vg0/crypthome /mnt/etc/cryptsetup-keys.d/home.key
+cryptsetup -d /etc/cryptsetup-keys.d/home.key open /dev/vg0/crypthome home
+mkfs.btrfs /dev/mapper/home
+mount --mkdir /dev/mapper/home /mnt/home
+```
+
+> [!NOTE]
+> If you want to create a shared partition.
+> Follow these instructions otherwise skip.
+
+# Create, format, mount the shared partition
+
+```Zsh
+pacman -S veracrypt
+veracrypt -t --create-keyfile /mnt/etc/cryptsetup-keys.d/shared.key
+chmod 600 /mnt/etc/cryptsetup-keys.d/shared.key
+veracrypt -t --non-interactive --encryption=AES --filesystem=none --hash=BLAKE2b-512 --keyfile="/mnt/etc/cryptsetup-keys.d/shared.key" --password="" --size=max --volume-type=normal -c /dev/nvme0n1p6
+cryptsetup open --type tcrypt --key-file /dev/null --key-file /mnt/etc/cryptsetup-keys.d/shared.key /dev/nvme0n1p6 shared
+mkfs.exfat /dev/mapper/shared
+mount --mkdir /dev/mapper/shared /mnt/shared
 ```
 
 # Crypttab
