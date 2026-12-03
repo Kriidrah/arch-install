@@ -23,9 +23,10 @@ timedatectl set-timezone <Area/Location>
 ## Create an EFI system partition
 
 ```Zsh
-parted /dev/nvme0n1 mklabel gpt
-parted /dev/nvme0n1 mkpart '"EFI system partition"' fat32 0% 4GiB
-parted /dev/nvme0n1 set 1 esp on
+gdisk /dev/nvme0n1
+n
+mklabel gpt
+mkpart EFI system partition +4GiB
 ```
 
 ## Format the EFI system partition
