@@ -344,38 +344,6 @@ root        hard    nproc      unlimited   # Prevent root from not being able to
 auth required pam_wheel.so use_uid
 ```
 
-# DNS over HTTPS
-
-## Edit configuration
-
-```Zsh
-nvim /etc/dnscrypt-proxy/dnscrypt-proxy.toml
-
-server_names = ['cloudflare']
-dnscrypt_servers = false
-require_dnssec = true
-http3 = true
-```
-
-## Unmanaged /etc/resolv.conf
-
-```Zsh
-nvim /etc/NetworkManager/conf.d/dns.conf
-
-[main]
-dns=none
-```
-
-## Modify resolv.conf and coordinate with other local domain name resolvers
-
-```Zsh
-nvim /etc/resolv.conf
-
-nameserver ::1
-nameserver 127.0.0.1
-options edns0
-```
-
 ## Making Neovim your default editor
 
 ```Zsh
