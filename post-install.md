@@ -20,7 +20,7 @@ chsh -s /bin/zsh
 
 # DNS over HTTPS
 
-## Edit configuration
+## Edit configuration
 
 ```Zsh
 nvim /etc/dnscrypt-proxy/dnscrypt-proxy.toml
