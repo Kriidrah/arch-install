@@ -23,10 +23,9 @@ timedatectl set-timezone <Area/Location>
 ## Create an EFI system partition
 
 ```Zsh
-gdisk /dev/nvme0n1
-n
-mklabel gpt
-mkpart EFI system partition +4GiB
+sgdisk -Z /dev/nvme0n1
+sgdisk -o /dev/nvme0n1
+sgdisk --new=1:0:+4GiB --typecode=1:EF00 --change-name=1:EFI /dev/nvme0n1
 ```
 
 ## Format the EFI system partition
@@ -35,52 +34,34 @@ mkpart EFI system partition +4GiB
 mkfs.fat -F 32 /dev/nvme0n1p1
 ```
 
-# Prepare the rest of the partitions
-
-> [!NOTE]
-> If you're dual booting and want to create a shared partition.
-> Follow these instructions.
-
 ## Load dm-crypt and TrueCrypt kernel modules
 
 ```Zsh
 modprobe -a dm_crypt algif_skcipher
 ```
 
-## Create the underlying partition
+# Prepare the rest of the partitions
 
-```Zsh
-parted /dev/nvme0n1 mkpart '"LUKS on LVM partition"' 0% "100%-40GiB"
-```
+> [!NOTE]
+> If you want to create a shared partition.
+> Follow these instructions otherwise skip.
 
 ## Create a shared partition
 
 ```Zsh
-parted /dev/nvme0n1 mkpart '"Shared partition"' exfat 0% 100%
-pacman -S veracrypt exfatprogs
+sgdisk --new=3:0:+40GiB --typecode=3:E900 --change-name=3:VERACRYPT /dev/nvme0n1
+pacman -S veracrypt
 veracrypt -t --create-keyfile /mnt/etc/cryptsetup-keys.d/shared.key
 chmod 600 /mnt/etc/cryptsetup-keys.d/shared.key
 veracrypt -t --non-interactive --encryption=AES --filesystem=none --hash=BLAKE2b-512 --keyfile="/mnt/etc/cryptsetup-keys.d/shared.key" --password="" --size=max --volume-type=normal -c /dev/nvme0n1p6
 cryptsetup open --type tcrypt --key-file /dev/null --key-file /mnt/etc/cryptsetup-keys.d/shared.key /dev/nvme0n1p6 shared
 mkfs.exfat /dev/mapper/shared
-parted -s set 5 lvm on
 ```
 
-> [!NOTE]
-> If you're not dual booting or don't want a shared partition
-> Follow these instructions instead.
-
-## Load dm-crypt module
+## Create the LUKS partition
 
 ```Zsh
-modprobe -a dm_crypt
-```
-
-## Create the underlying partition
-
-```Zsh
-parted /dev/nvme0n1 mkpart '"LUKS on LVM partition"' 0% 100%
-parted /dev/nvme0n1 set 5 lvm on
+sgdisk --new=2:0:0 --typecode=2:8309 --change-name=2:LUKS /dev/nvme0n1
 ```
 
 # Prepare the logical volumes
