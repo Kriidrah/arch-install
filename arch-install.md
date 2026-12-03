@@ -99,7 +99,7 @@ pacstrap -K /mnt base linux linux-firmware intel-ucode networkmanager wpa_suppli
 ```Zsh
 dd bs=512 count=4 if=/dev/random iflag=fullblock | install -m 600 /dev/stdin /mnt/etc/cryptsetup-keys.d/home.key
 cryptsetup luksFormat /dev/vg0/crypthome /mnt/etc/cryptsetup-keys.d/home.key
-cryptsetup -d /etc/cryptsetup-keys.d/home.key open /dev/vg0/crypthome home
+cryptsetup -d /mnt/etc/cryptsetup-keys.d/home.key open /dev/vg0/crypthome home
 mkfs.btrfs /dev/mapper/home
 mount --mkdir /dev/mapper/home /mnt/home
 ```
