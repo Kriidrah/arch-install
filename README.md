@@ -11,7 +11,7 @@
 
 # Additional Software
 
-- cf. [](pkglist.txt)
+- cf. [pkglist.txt](pkglist.txt)
 
 > [!NOTE]
 > Disable fast startup and hibernation on Windows if you're creating a shared partition.
