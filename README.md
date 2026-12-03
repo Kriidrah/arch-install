@@ -82,11 +82,7 @@ ping -c 5 ping.archlinux.org
 
 # [Installation](arch-install.md)
 
-# Post-installation
-
-## Log in as your main user
-
-## [Follow the post-installation steps](post-install.md)
+# [Post-installation](post-install.md)
 
 # Backup
 
