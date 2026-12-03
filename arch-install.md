@@ -91,7 +91,7 @@ mount --mkdir /dev/nvme0n1p1 /mnt/efi
 ## Create a new system installation. Review the following software and install everything that you need especially CPU microcode updates, video drivers
 
 ```Zsh
-pacstrap -K /mnt base linux linux-firmware intel-ucode networkmanager wpa_supplicant man-db man-pages texinfo grub os-prober efibootmgr sudo reflector cryptsetup lvm2 veracrypt btrfs-progs exfatprogs git libpwquality dnscrypt-proxy mesa vulkan-intel intel-media-driver zsh zsh-completions zsh-autosuggestions neovim
+pacstrap -K /mnt base linux linux-firmware intel-ucode networkmanager wpa_supplicant man-db man-pages texinfo grub os-prober efibootmgr sudo reflector cryptsetup lvm2 veracrypt btrfs-progs exfatprogs git libpwquality dnscrypt-proxy mesa vulkan-intel intel-media-driver zsh zsh-completions zsh-autosuggestions neovim terminus-font
 ```
 
 # Create, format, mount the home partition
