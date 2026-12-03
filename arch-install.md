@@ -385,6 +385,14 @@ EDITOR=nvim
 VISUAL=nvim
 ```
 
+# Wheel group
+
+## Edit /etc/sudoers, uncomment # %wheel ALL=(ALL:ALL) ALL to allow members of group wheel to execute any command
+
+```Zsh
+EDITOR=nvim visudo
+```
+
 # User creation
 
 ## Create a new user
@@ -397,14 +405,6 @@ useradd -mG wheel <USERNAME>
 
 ```Zsh
 passwd <USERNAME>
-```
-
-# Wheel group
-
-## Edit /etc/sudoers, uncomment # %wheel ALL=(ALL:ALL) ALL to allow members of group wheel to execute any command
-
-```Zsh
-visudo
 ```
 
 # GRUB
