@@ -5,8 +5,6 @@ cronie
 btop
 hwinfo
 wget
-parted
-gparted
 age
 smartmontools
 fastfetch
