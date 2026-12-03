@@ -80,11 +80,7 @@ cat /sys/firmware/efi/fw_platform_size
 ping -c 5 ping.archlinux.org
 ```
 
-# Installation
-
-## [Follow the installation steps](arch-install.md)
-
-## Reboot your machine
+# [Installation](arch-install.md)
 
 # Post-installation
 
