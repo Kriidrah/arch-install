@@ -23,9 +23,9 @@ timedatectl set-timezone <Area/Location>
 ## Create an EFI system partition
 
 ```Zsh
-parted -s /dev/nvme0n1 mklabel gpt
-parted -s /dev/nvme0n1 mkpart "EFI system partition" fat32 0% 4GiB
-parted -s set 1 esp on
+parted /dev/nvme0n1 mklabel gpt
+parted /dev/nvme0n1 mkpart '"EFI system partition"' fat32 0% 4GiB
+parted /dev/nvme0n1 set 1 esp on
 ```
 
 ## Format the EFI system partition
@@ -49,13 +49,13 @@ modprobe -a dm_crypt algif_skcipher
 ## Create the underlying partition
 
 ```Zsh
-parted -s /dev/nvme0n1 mkpart "LUKS on LVM partition" 0% "100%-40GiB"
+parted /dev/nvme0n1 -s mkpart "LUKS on LVM partition" 0% "100%-40GiB"
 ```
 
 ## Create a shared partition
 
 ```Zsh
-parted -s /dev/nvme0n1 mkpart "Shared partition" exfat 0% 100%
+parted /dev/nvme0n1 mkpart '"Shared partition"' exfat 0% 100%
 pacman -S veracrypt exfatprogs
 veracrypt -t --create-keyfile /mnt/etc/cryptsetup-keys.d/shared.key
 chmod 600 /mnt/etc/cryptsetup-keys.d/shared.key
@@ -78,8 +78,8 @@ modprobe -a dm_crypt
 ## Create the underlying partition
 
 ```Zsh
-parted -s /dev/nvme0n1 mkpart "LUKS on LVM partition" 0% 100%
-parted -s set 5 lvm on
+parted /dev/nvme0n1 mkpart '"LUKS on LVM partition"' 0% 100%
+parted /dev/nvme0n1 set 5 lvm on
 ```
 
 # Prepare the logical volumes
