@@ -346,18 +346,15 @@ auth required pam_wheel.so use_uid
 
 # DNS over HTTPS
 
-## Edit server sources
+## Edit configuration
 
 ```Zsh
 nvim /etc/dnscrypt-proxy/dnscrypt-proxy.toml
 
 server_names = ['cloudflare']
-```
-
-## Enable HTTP3
-
-```Zsh
-echo "http3 = true" >> /etc/dnscrypt-proxy/dnscrypt-proxy.toml
+dnscrypt_servers = false
+require_dnssec = true
+http3 = true
 ```
 
 ## Unmanaged /etc/resolv.conf
