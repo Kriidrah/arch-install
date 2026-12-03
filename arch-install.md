@@ -433,7 +433,6 @@ umount -R /mnt
 
 ```Zsh
 cryptsetup close root
-cryptsetup close swap
 cryptsetup close home
 cryptsetup close shared     # Only if created and opened
 ```
