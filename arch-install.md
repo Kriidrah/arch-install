@@ -23,7 +23,7 @@ timedatectl set-timezone <Area/Location>
 ```Zsh
 sgdisk -Z /dev/nvme0n1
 sgdisk -o /dev/nvme0n1
-sgdisk --new=1:0:+4GiB --typecode=1:EF00 --change-name=1:EFI /dev/nvme0n1
+sgdisk --new=1:0:4G --typecode=1:EF00 --change-name=1:EFI /dev/nvme0n1
 mkfs.fat -F 32 /dev/nvme0n1p1
 ```
 
@@ -40,7 +40,7 @@ modprobe -a dm_crypt algif_skcipher
 # Create the shared partition
 
 ```Zsh
-sgdisk --new=3:0:+40GiB --typecode=3:E900 --change-name=3:VERACRYPT /dev/nvme0n1
+sgdisk --new=3:0:40G --typecode=3:E900 --change-name=3:VERACRYPT /dev/nvme0n1
 ```
 
 # Create the LUKS partition
