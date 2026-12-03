@@ -84,9 +84,7 @@ ping -c 5 ping.archlinux.org
 
 # [Post-installation](post-install.md)
 
-# Backup
-
-## [Follow the backup steps](backup.md)
+# [Backup](backup.md)
 
 > [!NOTE] 
 > Don't forget to back up your root LUKS passphrase securely.
