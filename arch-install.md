@@ -49,7 +49,7 @@ modprobe -a dm_crypt algif_skcipher
 ## Create the underlying partition
 
 ```Zsh
-parted /dev/nvme0n1 mkpart "LUKS on LVM partition" 0% "100%-40GiB"
+parted /dev/nvme0n1 mkpart '"LUKS on LVM partition"' 0% "100%-40GiB"
 ```
 
 ## Create a shared partition
