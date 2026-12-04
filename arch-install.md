@@ -327,8 +327,7 @@ grub-mkconfig -o /boot/grub/grub.cfg
 ```Zsh
 exit
 ```
-
-## Unmount all partitions
+## Unmount all partitions
 
 ```Zsh
 umount -R /mnt
