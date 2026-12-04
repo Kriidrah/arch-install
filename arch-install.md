@@ -12,12 +12,6 @@ timedatectl list-timezones
 timedatectl set-timezone <Area/Location>
 ```
 
-## Set up ntp
-
-```Zsh
-timedatectl set-ntp true
-```
-
 # Create and format the EFI system partition
 
 > [!NOTE]
