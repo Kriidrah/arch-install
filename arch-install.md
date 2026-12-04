@@ -40,7 +40,7 @@ modprobe -a dm_crypt algif_skcipher
 # Create the shared partition
 
 ```Zsh
-sgdisk -n=3:0:40G -t=3:E900 -c=3:VERACRYPT /dev/nvme0n1
+sgdisk -n=3:4G:44G -t=3:E900 -c=3:VERACRYPT /dev/nvme0n1
 ```
 
 # Create the LUKS partition
@@ -66,16 +66,16 @@ vgcreate vg0 /dev/nvme0n1p5
 ## Create the logical volumes
 
 ```Zsh
-lvcreate -L 4GiB -n cryptswap vg0
-lvcreate -L 60GiB -n cryptroot vg0
-lvcreate -l 100%FREE -n crypthome vg0
+lvcreate -L 4GiB -n lvmswap vg0
+lvcreate -L 60GiB -n lvmroot vg0
+lvcreate -l 100%FREE -n lvmhome vg0
 ```
 
 # Create and format the root partition
 
 ```Zsh
-cryptsetup luksFormat --pbkdf pbkdf2 /dev/vg0/cryptroot
-cryptsetup open /dev/vg0/cryptroot root
+cryptsetup luksFormat --pbkdf pbkdf2 /dev/vg0/lvmroot
+cryptsetup open /dev/vg0/lvmroot root
 mkfs.btrfs /dev/mapper/root
 ```
 
@@ -98,8 +98,8 @@ pacstrap -K /mnt base linux linux-firmware intel-ucode networkmanager wpa_suppli
 
 ```Zsh
 dd bs=512 count=4 if=/dev/random iflag=fullblock | install -m 600 /dev/stdin /mnt/etc/cryptsetup-keys.d/home.key
-cryptsetup luksFormat /dev/vg0/crypthome /mnt/etc/cryptsetup-keys.d/home.key
-cryptsetup -d /mnt/etc/cryptsetup-keys.d/home.key open /dev/vg0/crypthome home
+cryptsetup luksFormat /dev/vg0/lvmhome /mnt/etc/cryptsetup-keys.d/home.key
+cryptsetup -d /mnt/etc/cryptsetup-keys.d/home.key open /dev/vg0/lvmhome home
 mkfs.btrfs /dev/mapper/home
 mount --mkdir /dev/mapper/home /mnt/home
 ```
@@ -114,9 +114,9 @@ mount --mkdir /dev/mapper/home /mnt/home
 ```Zsh
 nvim /mnt/etc/crypttab
 
-root        /dev/vg0/cryptroot                                      none            x-initrd.attach
-swap        /dev/vg0/cryptswap                                      /dev/urandom    swap,cipher=aes-xts-plain64,size=512,sector-size=512
-home        /dev/vg0/crypthome                                      none
+root        /dev/vg0/lvmroot                                        none            x-initrd.attach
+swap        /dev/vg0/lvmswap                                        /dev/urandom    swap,cipher=aes-xts-plain64,size=512,sector-size=512
+home        /dev/vg0/lvmhome                                        none
 veracrypt1  PARTUUID=$(blkid -s PARTUUID -o value /dev/nvme0n1p6)   /dev/null       noauto,tcrypt-veracrypt,tcrypt-keyfile=/etc/cryptsetup-keys.d/shared.key
 ```
 
