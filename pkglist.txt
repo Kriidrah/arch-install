@@ -45,7 +45,7 @@ php
 composer
 jdk-openjdk
 openjdk-doc
-arduino
+arduino-cli
 docker
 docker-compose
 
@@ -92,7 +92,6 @@ hyprcursor
 xdg-desktop-portal-hyprland
 hyprpolkitagent
 greetd
-hyprlogin
 hyprlauncher
 ghostty
 tmux
