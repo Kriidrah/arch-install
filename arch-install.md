@@ -114,10 +114,10 @@ mount --mkdir /dev/mapper/home /mnt/home
 ```Zsh
 nvim /mnt/etc/crypttab
 
-root        /dev/vg0/lvmroot                                        none            x-initrd.attach
-swap        /dev/vg0/lvmswap                                        /dev/urandom    swap,cipher=aes-xts-plain64,size=512,sector-size=512
-home        /dev/vg0/lvmhome                                        none
-veracrypt1  PARTUUID=$(blkid -s PARTUUID -o value /dev/nvme0n1p6)   /dev/null       noauto,tcrypt-veracrypt,tcrypt-keyfile=/etc/cryptsetup-keys.d/shared.key
+root        /dev/vg0/lvmroot     none            x-initrd.attach
+swap        /dev/vg0/lvmswap     /dev/urandom    swap,cipher=aes-xts-plain64,size=512,sector-size=512
+home        /dev/vg0/lvmhome     none
+veracrypt1  PARTUUID=<PARTUUID>  /dev/null       noauto,tcrypt-veracrypt,tcrypt-keyfile=/etc/cryptsetup-keys.d/shared.key
 ```
 
 # Fstab
