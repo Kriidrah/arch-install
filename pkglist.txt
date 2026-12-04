@@ -88,6 +88,7 @@ hyprland
 hyprpaper
 hypridle
 hyprlock
+hyprshutdown
 hyprcursor
 xdg-desktop-portal-hyprland
 hyprpolkitagent
