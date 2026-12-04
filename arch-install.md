@@ -114,10 +114,10 @@ mount --mkdir /dev/mapper/home /mnt/home
 ```Zsh
 nvim /mnt/etc/crypttab
 
-root    /dev/vg0/cryptroot                                      none            x-initrd.attach
-swap    /dev/vg0/cryptswap                                      /dev/urandom    swap,cipher=aes-xts-plain64,size=512,sector-size=512
-home    /dev/vg0/crypthome                                      none
-shared  PARTUUID=$(blkid -s PARTUUID -o value /dev/nvme0n1p6)   /dev/null       noauto,tcrypt-veracrypt,tcrypt-keyfile=/etc/cryptsetup-keys.d/shared.key
+root        /dev/vg0/cryptroot                                      none            x-initrd.attach
+swap        /dev/vg0/cryptswap                                      /dev/urandom    swap,cipher=aes-xts-plain64,size=512,sector-size=512
+home        /dev/vg0/crypthome                                      none
+veracrypt1  PARTUUID=$(blkid -s PARTUUID -o value /dev/nvme0n1p6)   /dev/null       noauto,tcrypt-veracrypt,tcrypt-keyfile=/etc/cryptsetup-keys.d/shared.key
 ```
 
 # Fstab
@@ -134,7 +134,7 @@ nvim /mnt/etc/fstab
 PARTUUID=$(blkid -s PARTUUID -o value /dev/nvme0n1p1)   /efi                        vfat        defaults,nodev,nosuid,noexec,umask=0077                                                                                             0   2
 /dev/mapper/swap                                        none                        swap        defaults                                                                                                                            0   0
 /dev/mapper/home                                        /home                       btrfs       defaults,nofail,nodev,nosuid,x-systemd.device-timeout=0                                                                             0   2
-/dev/mapper/shared                                      /mnt/shared                 exfat       defaults,nofail,noauto,x-systemd.automount,x-systemd.device-timeout=0,nodev,nosuid,noexec,uid=1000,gid=1000,umask=0077              0   2
+/dev/mapper/veracrypt1                                  /mnt/shared                 exfat       defaults,nofail,noauto,x-systemd.automount,x-systemd.device-timeout=0,nodev,nosuid,noexec,uid=1000,gid=1000,umask=0077              0   2
 ```
 
 # Chroot
@@ -155,9 +155,9 @@ arch-chroot -S /mnt
 pacman -S veracrypt
 veracrypt -t --create-keyfile /etc/cryptsetup-keys.d/shared.key
 veracrypt -t --non-interactive --encryption=AES --filesystem=none --hash=Argon2id --keyfiles=/etc/cryptsetup-keys.d/shared.key --password="" --volume-type=normal -c /dev/nvme0n1p6
-cryptsetup open --type tcrypt --key-file /dev/null --key-file /etc/cryptsetup-keys.d/shared.key /dev/nvme0n1p6 shared
-mkfs.exfat /dev/mapper/shared
-mount --mkdir /dev/mapper/shared /mnt/shared
+veracrypt --filesystem=none --slot=1 /dev/nvme0n1p6
+mkfs.exfat /dev/mapper/veracrypt1
+mount --mkdir /dev/mapper/veracrypt1 /mnt/shared
 ```
 
 # Reflector
@@ -557,7 +557,7 @@ mount --mkdir /dev/mapper/home /mnt/home
 pacman -S veracrypt
 veracrypt -t --create-keyfile /mnt/etc/cryptsetup-keys.d/shared.key
 chmod 600 /mnt/etc/cryptsetup-keys.d/shared.key
-veracrypt -t --non-interactive --encryption=AES --filesystem=none --hash=BLAKE2b-512 --keyfile="/etc/cryptsetup-keys.d/shared.key" --password="" --size=max --volume-type=normal -c /dev/nvme0n1p6
+veracrypt -t --non-interactive --encryption=AES --filesystem=none --hash=Argon2id --keyfile=/etc/cryptsetup-keys.d/shared.key --password="" --size=max --volume-type=normal -c /dev/nvme0n1p6
 cryptsetup open --type tcrypt --key-file /dev/null --key-file /etc/cryptsetup-keys.d/shared.key /dev/nvme0n1p6 shared
 mkfs.exfat /dev/mapper/shared
 mount --mkdir /dev/mapper/shared /mnt/shared
