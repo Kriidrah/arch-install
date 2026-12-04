@@ -1,3 +1,23 @@
+# Reflector
+
+## Edit configuration file
+
+```Zsh
+nvim /etc/xdg/reflector/reflector.conf
+
+# To limit the amount of mirrors
+--latest 20
+
+# To setup a country's whitelist
+--country <COUNTRY_LIST>
+```
+
+## Start the reflector service
+
+```Zsh
+systemctl start reflector.service
+```
+
 # Update the system
 
 ```Zsh
