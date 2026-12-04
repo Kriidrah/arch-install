@@ -247,5 +247,4 @@ git clone https://github.com/Kriidrah/nvim-config.git ~/.config/nvim
 
 ```Zsh
 cp /etc/greetd/config.toml /etc/greetd/config.toml.old
-cp /usr/share/hyprlogin/greetd-config.toml /etc/greetd/config.toml
 ```
