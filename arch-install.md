@@ -557,8 +557,8 @@ mount --mkdir /dev/mapper/home /mnt/home
 pacman -S veracrypt
 veracrypt -t --create-keyfile /mnt/etc/cryptsetup-keys.d/shared.key
 chmod 600 /mnt/etc/cryptsetup-keys.d/shared.key
-veracrypt -t --non-interactive --encryption=AES --filesystem=none --hash=BLAKE2b-512 --keyfile="/mnt/etc/cryptsetup-keys.d/shared.key" --password="" --size=max --volume-type=normal -c /dev/nvme0n1p6
-cryptsetup open --type tcrypt --key-file /dev/null --key-file /mnt/etc/cryptsetup-keys.d/shared.key /dev/nvme0n1p6 shared
+veracrypt -t --non-interactive --encryption=AES --filesystem=none --hash=BLAKE2b-512 --keyfile="/etc/cryptsetup-keys.d/shared.key" --password="" --size=max --volume-type=normal -c /dev/nvme0n1p6
+cryptsetup open --type tcrypt --key-file /dev/null --key-file /etc/cryptsetup-keys.d/shared.key /dev/nvme0n1p6 shared
 mkfs.exfat /dev/mapper/shared
 mount --mkdir /dev/mapper/shared /mnt/shared
 ```
