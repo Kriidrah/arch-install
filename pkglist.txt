@@ -1,4 +1,3 @@
-# default
 bind
 cifs-utils
 cronie
@@ -27,14 +26,13 @@ ttf-hack-nerd
 upower
 power-profiles-daemon
 
-# networking
+
 nmap
 dog
 traceroute
 whois
 ufw
 
-# devel
 base-devel
 cmake
 intellij-idea-oss
@@ -51,12 +49,10 @@ arduino
 docker
 docker-compose
 
-# internet
 tor
 qbittorrent
 wireproxy
 
-# audio
 pipewire
 pipewire-audio
 pipewire-alsa
@@ -67,7 +63,6 @@ bluez
 bluez-utils
 blueman
 
-# others
 wine
 mpv
 cups
@@ -85,12 +80,10 @@ reaper
 freecad
 newsflash
 
-# virtualbox
 linux-headers
 virtualbox
 virtualbox-host-dkms
 
-# hyprland
 hyprland
 hyprpaper
 hypridle
