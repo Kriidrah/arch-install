@@ -130,11 +130,11 @@ veracrypt1  PARTUUID=$(blkid -s PARTUUID -o value /dev/nvme0n1p6)   /dev/null   
 ```Zsh
 nvim /mnt/etc/fstab
 
-/dev/mapper/root                                        /                           btrfs       defaults                                                                                                                            0   0
-PARTUUID=$(blkid -s PARTUUID -o value /dev/nvme0n1p1)   /efi                        vfat        defaults,nodev,nosuid,noexec,umask=0077                                                                                             0   2
-/dev/mapper/swap                                        none                        swap        defaults                                                                                                                            0   0
-/dev/mapper/home                                        /home                       btrfs       defaults,nofail,nodev,nosuid,x-systemd.device-timeout=0                                                                             0   2
-/dev/mapper/veracrypt1                                  /mnt/shared                 exfat       defaults,nofail,noauto,x-systemd.automount,x-systemd.device-timeout=0,nodev,nosuid,noexec,uid=1000,gid=1000,umask=0077              0   2
+/dev/mapper/root        /                           btrfs       defaults                                                                                                                            0   0
+PARTUUID=<PARTUUID>     /efi                        vfat        defaults,nodev,nosuid,noexec,umask=0077                                                                                             0   2
+/dev/mapper/swap        none                        swap        defaults                                                                                                                            0   0
+/dev/mapper/home        /home                       btrfs       defaults,nofail,nodev,nosuid,x-systemd.device-timeout=0                                                                             0   2
+/dev/mapper/veracrypt1  /mnt/shared                 exfat       defaults,nofail,noauto,x-systemd.automount,x-systemd.device-timeout=0,nodev,nosuid,noexec,uid=1000,gid=1000,umask=0077              0   2
 ```
 
 # Chroot
