@@ -350,16 +350,10 @@ passwd <USERNAME>
 
 # GRUB
 
-## Create drop in configuration directory
+## Edit GRUB configuration file
 
 ```Zsh
-mkdir -p /etc/default/grub.d
-```
-
-## Create a drop in configuration file, edit it to your needs
-
-```Zsh
-nvim /etc/default/grub.d/grub.cfg
+nvim /etc/default/grub
 
 GRUB_CMDLINE_LINUX_DEFAULT="rw quiet splash"
 GRUB_PRELOAD_MODULES="part_gpt cryptodisk luks lvm btrfs"
