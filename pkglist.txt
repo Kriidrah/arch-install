@@ -44,7 +44,7 @@ mariadb
 mysql
 nginx
 php
-php-composer
+composer
 jdk-openjdk
 openjdk-doc
 arduino
