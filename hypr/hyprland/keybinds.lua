@@ -16,17 +16,17 @@ end
 
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
-    hl.bind(vars.kbGoToWs .. " + " .. key,              hl.dsp.focus({ workspace = i}))
+    hl.bind(vars.kbGoToWs .. " + " .. key,              hl.dsp.focus({ workspace = i }))
     hl.bind(vars.kbMoveWinToWs .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
 -- Go to workspace -1/+1
-bind_multiple(vars.kbPrevWs, hl.dsp.focus("-1"), repeating_unless_mouse)
-bind_multiple(vars.kbNextWs, hl.dsp.focus("+1"), repeating_unless_mouse)
+bind_multiple(vars.kbPrevWs, hl.dsp.focus({ workspace = "-1" }), repeating_unless_mouse)
+bind_multiple(vars.kbNextWs, hl.dsp.focus({ workspace = "+1" }), repeating_unless_mouse)
 
 -- Move window to workspace -1/+1
-bind_multiple(vars.kbMoveWinToWsNext, hl.dsp.window.move("+1"), repeating_unless_mouse)
-bind_multiple(vars.kbMoveWinToWsPrev, hl.dsp.window.move("-1"), repeating_unless_mouse)
+bind_multiple(vars.kbMoveWinToWsNext, hl.dsp.window.move( workspace = "+1" }), repeating_unless_mouse)
+bind_multiple(vars.kbMoveWinToWsPrev, hl.dsp.window.move( workspace = "-1" }), repeating_unless_mouse)
 
 -- Window groups
 hl.bind(vars.kbWindowCycleNext,      hl.dsp.window.cycle_next(), repeating)
