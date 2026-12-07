@@ -43,10 +43,10 @@ for _, dir in ipairs({ "left", "right", "up", "down" }) do
     hl.bind("SUPER + SHIFT + " .. dir, hl.dsp.window.move({ direction = dir }))
 end
 
-bind_multiple(vars.kbWindowDecreaseWidth,  hl.disp.window.resize({ window = activewindow, -10, 0 }), repeating)
-bind_multiple(vars.kbWindowIncreaseWidth,  hl.disp.window.resize({ window = activewindow, 10, 0 }), repeating)
-bind_multiple(vars.kbWindowDecreaseHeight, hl.disp.window.resize({ window = activewindow, 0, -10 }), repeating)
-bind_multiple(vars.kbWindowIncreaseHeight, hl.disp.window.resize({ window = activewindow, 0, 10 }), repeating)
+bind_multiple(vars.kbWindowDecreaseWidth,  hl.dsp.window.resize({ -10, 0 }), repeating)
+bind_multiple(vars.kbWindowIncreaseWidth,  hl.dsp.window.resize({ 10, 0 }), repeating)
+bind_multiple(vars.kbWindowDecreaseHeight, hl.dsp.window.resize({ 0, -10 }), repeating)
+bind_multiple(vars.kbWindowIncreaseHeight, hl.dsp.window.resize({ 0, 10 }), repeating)
 
 hl.bind({ vars.kbMoveWindow, "SUPER + mouse:272" },   hl.dsp.window.drag(), mouse)
 hl.bind({ vars.kbResizeWindow, "SUPER + mouse:273" }, hl.dsp.window.resize(), mouse)
