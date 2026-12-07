@@ -8,6 +8,12 @@ hl.bind("SUPER + " .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/nul
 hl.bind("SUPER + " .. " + B", hl.dsp.window.pseudo())
 hl.bind("SUPER + " .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
+local function bind_multiple(keybinds, action, flags)
+    for _, keybind in ipairs(keybinds) do
+        hl.bind(keybind, action, flags)
+    end
+end
+
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
     hl.bind(vars.kbGoToWs .. " + " .. key,              hl.dsp.focus({ workspace = i}))
@@ -15,12 +21,12 @@ for i = 1, 10 do
 end
 
 -- Go to workspace -1/+1
-hl.bind(vars.kbPrevWs, hl.dsp.focus("-1"), repeating_unless_mouse)
-hl.bind(vars.kbNextWs, hl.dsp.focus("+1"), repeating_unless_mouse)
+bind_multiple(vars.kbPrevWs, hl.dsp.focus("-1"), repeating_unless_mouse)
+bind_multiple(vars.kbNextWs, hl.dsp.focus("+1"), repeating_unless_mouse)
 
 -- Move window to workspace -1/+1
-hl.bind(vars.kbMoveWinToWsNext, hl.dsp.window.move("+1"), repeating_unless_mouse)
-hl.bind(vars.kbMoveWinToWsPrev, hl.dsp.window.move("-1"), repeating_unless_mouse)
+bind_multiple(vars.kbMoveWinToWsNext, hl.dsp.window.move("+1"), repeating_unless_mouse)
+bind_multiple(vars.kbMoveWinToWsPrev, hl.dsp.window.move("-1"), repeating_unless_mouse)
 
 -- Window groups
 hl.bind(vars.kbWindowCycleNext,      hl.dsp.window.cycle_next(), repeating)
@@ -37,10 +43,10 @@ for _, dir in ipairs({ "left", "right", "up", "down" }) do
     hl.bind("SUPER + SHIFT + " .. dir, hl.dsp.window.move({ direction = dir }))
 end
 
-hl.bind(vars.kbWindowDecreaseWidth,  hl.disp.window.resize({ window = activewindow, -10, 0 }), repeating)
-hl.bind(vars.kbWindowIncreaseWidth,  hl.disp.window.resize({ window = activewindow, 10, 0 }), repeating)
-hl.bind(vars.kbWindowDecreaseHeight, hl.disp.window.resize({ window = activewindow, 0, -10 }), repeating)
-hl.bind(vars.kbWindowIncreaseHeight, hl.disp.window.resize({ window = activewindow, 0, 10 }), repeating)
+bind_multiple(vars.kbWindowDecreaseWidth,  hl.disp.window.resize({ window = activewindow, -10, 0 }), repeating)
+bind_multiple(vars.kbWindowIncreaseWidth,  hl.disp.window.resize({ window = activewindow, 10, 0 }), repeating)
+bind_multiple(vars.kbWindowDecreaseHeight, hl.disp.window.resize({ window = activewindow, 0, -10 }), repeating)
+bind_multiple(vars.kbWindowIncreaseHeight, hl.disp.window.resize({ window = activewindow, 0, 10 }), repeating)
 
 hl.bind({ vars.kbMoveWindow, "SUPER + mouse:272" },   hl.dsp.window.drag(), mouse)
 hl.bind({ vars.kbResizeWindow, "SUPER + mouse:273" }, hl.dsp.window.resize(), mouse)
