@@ -2,7 +2,7 @@
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
 
-local vars = require("variables")
+local vars = require("../variables")
 
 -- Mouse cursor
 hl.env("HYPRCURSOR_THEME", vars.cursorTheme)
