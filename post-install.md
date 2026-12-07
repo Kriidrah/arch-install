@@ -184,7 +184,7 @@ mv arch-install/hypr/* /etc/hyprlogin"
 
 ## Hyprpaper
 
-### Move your wallpaper to /etc/hyprlogin/wallpaper.jpg
+### Move your wallpaper to /etc/hyprlogin/wallpaper.jpg
 
 ```Zsh
 mv wallpaper.jpg /etc/hyprlogin/wallpaper.jpg
