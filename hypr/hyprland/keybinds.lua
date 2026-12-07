@@ -10,7 +10,7 @@ hl.bind("SUPER + " .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
-    hl.bind(vars.kbGoToWs .. " + " .. key,              hl.dsp.focus({ workspace = i}))
+    hl.bind(vars.kbGoToWs .. " + " .. key,              hl.dsp.focus({ workspace = i }))
     hl.bind(vars.kbMoveWinToWs .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
