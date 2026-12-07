@@ -54,7 +54,6 @@ return {
     kbMoveWindow               = "SUPER + Z",
     kbResizeWindow             = "SUPER + X",
     kbCenterWindow             = "CTRL + SUPER + Backslash",
-    kbWindowPip                = "SUPER + ALT + Backslash",
     kbPinWindow                = "SUPER + P",
     kbWindowFullscreen         = "SUPER + F",
     kbWindowBorderedFullscreen = "SUPER + ALT + F",
