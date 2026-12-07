@@ -48,9 +48,9 @@ bind_multiple(vars.kbWindowIncreaseWidth,  hl.dsp.window.resize({ x = 10, y = 0 
 bind_multiple(vars.kbWindowDecreaseHeight, hl.dsp.window.resize({ x = 0, y = -10 }), repeating)
 bind_multiple(vars.kbWindowIncreaseHeight, hl.dsp.window.resize({ x = 0, y = 10 }), repeating)
 
-hl.bind({ vars.kbMoveWindow, "SUPER + mouse:272" },   hl.dsp.window.drag(), mouse)
-hl.bind({ vars.kbResizeWindow, "SUPER + mouse:273" }, hl.dsp.window.resize(), mouse)
-hl.bind(vars.kbCenterWindow,                          hl.dsp.window.center())
+bind_multiple({ vars.kbMoveWindow, "SUPER + mouse:272" },   hl.dsp.window.drag(), mouse)
+bind_multiple({ vars.kbResizeWindow, "SUPER + mouse:273" }, hl.dsp.window.resize(), mouse)
+hl.bind(vars.kbCenterWindow,                                hl.dsp.window.center())
 
 hl.bind(vars.kbPinWindow,                hl.dsp.window.pin())
 hl.bind(vars.kbWindowFullscreen,         hl.dsp.window.fullscreen({ mode = "fullscreen" }))
@@ -77,10 +77,10 @@ hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
 
 -- Media
-hl.bind({ vars.kbMediaToggle, "XF86AudioPlay", "XF86AudioPause" }, hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind({ vars.kbMediaNext, "XF86AudioNext" },                     hl.dsp.exec_cmd("playerctl next"),       { locked = true })
-hl.bind({ vars.kbMediaPrev, "XF86AudioPrev" },                     hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
-hl.bind({ vars.kbMediaStop, "XF86AudioStop" },                     hl.dsp.exec_cmd("playerctl stop"),       { locked = true })
+bind_multiple({ vars.kbMediaToggle, "XF86AudioPlay", "XF86AudioPause" }, hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+bind_multiple({ vars.kbMediaNext, "XF86AudioNext" },                     hl.dsp.exec_cmd("playerctl next"),       { locked = true })
+bind_multiple{ vars.kbMediaPrev, "XF86AudioPrev" },                      hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+bind_multiple({ vars.kbMediaStop, "XF86AudioStop" },                     hl.dsp.exec_cmd("playerctl stop"),       { locked = true })
 
 -- Volume
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
