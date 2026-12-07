@@ -20,7 +20,7 @@ return {
 
     -- Misc
     cursorTheme                = "Bibata-Original-Classic",
-    cursorSize                 = 24,
+    cursorSize                 = "24",
 
     ---- KEYBINDS ----
 
