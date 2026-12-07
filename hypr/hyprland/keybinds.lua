@@ -8,6 +8,13 @@ hl.bind("SUPER + " .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/nul
 hl.bind("SUPER + " .. " + B", hl.dsp.window.pseudo())
 hl.bind("SUPER + " .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
+local function multiple_binds(keybinds, action, flags)
+    for _, keybind in ipairs(keybinds) do
+        hl.bind(keybind, action, flags)
+    end
+end
+end
+
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
     hl.bind(vars.kbGoToWs .. " + " .. key,              hl.dsp.focus({ workspace = i }))
@@ -15,12 +22,12 @@ for i = 1, 10 do
 end
 
 -- Go to workspace -1/+1
-hl.bind(vars.kbPrevWs, hl.dsp.focus({ workspace = "-1" }), repeating_unless_mouse)
-hl.bind(vars.kbNextWs, hl.dsp.focus({ workspace = "+1" }), repeating_unless_mouse)
+multiple_binds(vars.kbPrevWs, hl.dsp.focus({ workspace = "-1" }), repeating_unless_mouse)
+multiple_binds(vars.kbNextWs, hl.dsp.focus({ workspace = "+1" }), repeating_unless_mouse)
 
 -- Move window to workspace -1/+1
-hl.bind(vars.kbMoveWinToWsNext, hl.dsp.window.move({ workspace = "+1" }), repeating_unless_mouse)
-hl.bind(vars.kbMoveWinToWsPrev, hl.dsp.window.move({ workspace = "-1" }), repeating_unless_mouse)
+multiple_binds(vars.kbMoveWinToWsNext, hl.dsp.window.move({ workspace = "+1" }), repeating_unless_mouse)
+multiple_binds(vars.kbMoveWinToWsPrev, hl.dsp.window.move({ workspace = "-1" }), repeating_unless_mouse)
 
 -- Window groups
 hl.bind(vars.kbWindowCycleNext,      hl.dsp.window.cycle_next(), repeating)
