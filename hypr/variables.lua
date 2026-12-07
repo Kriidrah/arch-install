@@ -63,7 +63,7 @@ return {
     -- Apps
     kbTerminal                 = "SUPER + Q",
     kbFileManager              = "SUPER + E",
-    kbLauncher                 = "SUPER + SUPER_L"
+    kbLauncher                 = "SUPER + SUPER_L",
     kbBrowser                  = "SUPER + W",
     kbEditor                   = "SUPER + S",
     kbAudioSettings            = "CTRL + ALT + V",
