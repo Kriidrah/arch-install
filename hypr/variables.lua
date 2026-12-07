@@ -15,8 +15,8 @@ return {
     screenshot  = "flameshot",
 
     -- Window styling
-    activeWindowBorderColour   = "rgba(" .. scheme.primary .. "e6)",
-    inactiveWindowBorderColour = "rgba(" .. scheme.onSurfaceVariant .. "11)",
+    activeWindowBorderColour   = "rgba(scheme.primary)",
+    inactiveWindowBorderColour = "rgba(scheme.onSurfaceVariant)",
 
     -- Misc
     cursorTheme                = "Bibata-Original-Classic",
