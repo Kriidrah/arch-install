@@ -2,6 +2,8 @@
 ---- VARIABLES ----
 -------------------
 
+local scheme = require("scheme")
+
 return {
     ---- HYPRLAND ----
 
