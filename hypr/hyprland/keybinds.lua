@@ -13,7 +13,6 @@ local function multiple_binds(keybinds, action, flags)
         hl.bind(keybind, action, flags)
     end
 end
-end
 
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
