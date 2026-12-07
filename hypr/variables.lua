@@ -6,20 +6,20 @@ return {
     ---- HYPRLAND ----
 
     -- Apps
-    terminal    = "foot"
-    fileManager = "dolphin"
-    launcher    = "hyprlauncher"
-    browser     = "zen-browser"
-    editor      = "nvim"
-    clipboard   = "copyq"
-    screenshot  = "flameshot"
+    terminal    = "foot",
+    fileManager = "dolphin",
+    launcher    = "hyprlauncher",
+    browser     = "zen-browser",
+    editor      = "nvim",
+    clipboard   = "copyq",
+    screenshot  = "flameshot",
 
     -- Window styling
     activeWindowBorderColour   = "rgba(" .. scheme.primary .. "e6)",
     inactiveWindowBorderColour = "rgba(" .. scheme.onSurfaceVariant .. "11)",
 
     -- Misc
-    cursorTheme                = "sweet-cursors",
+    cursorTheme                = "Bibata-Original-Classic",
     cursorSize                 = 24,
 
     ---- KEYBINDS ----
