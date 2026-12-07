@@ -79,7 +79,7 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"
 -- Media
 bind_multiple({ vars.kbMediaToggle, "XF86AudioPlay", "XF86AudioPause" }, hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 bind_multiple({ vars.kbMediaNext, "XF86AudioNext" },                     hl.dsp.exec_cmd("playerctl next"),       { locked = true })
-bind_multiple{ vars.kbMediaPrev, "XF86AudioPrev" },                      hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+bind_multiple({ vars.kbMediaPrev, "XF86AudioPrev" },                      hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 bind_multiple({ vars.kbMediaStop, "XF86AudioStop" },                     hl.dsp.exec_cmd("playerctl stop"),       { locked = true })
 
 -- Volume
