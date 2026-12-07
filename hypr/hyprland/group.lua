@@ -1,4 +1,4 @@
-local vars = require("variables")
+local vars = require("../variables")
 
 hl.config({
     group = {
