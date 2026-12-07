@@ -2,8 +2,6 @@
 ---- CONFIGS ----
 -----------------
 
-local vars = require("variables")
-
 require("./hyprland/*")
 
 ------------------
