@@ -2,7 +2,7 @@
 ---- KEYBINDINGS ----
 ---------------------
 
-local vars = require("variables")
+local vars = require("../variables")
 
 hl.bind("SUPER + " .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind("SUPER + " .. " + B", hl.dsp.window.pseudo())
