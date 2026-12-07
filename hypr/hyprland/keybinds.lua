@@ -46,19 +46,6 @@ hl.bind({ vars.kbMoveWindow, "SUPER + mouse:272" },   hl.dsp.window.drag(), mous
 hl.bind({ vars.kbResizeWindow, "SUPER + mouse:273" }, hl.dsp.window.resize(), mouse)
 hl.bind(vars.kbCenterWindow,                          hl.dsp.window.center())
 
-hl.bind(vars.kbWindowPip, function()
-    local a = hl.get_active_window()
-    if a then
-        local pip = fn.move_actions(a) or {}
-        if not a.floating then table.insert(pip, 1, hl.dsp.window.float()) end
-        table.insert(pip, hl.dsp.window.pin({ action = "on", window = "address:" .. a.address }))
-
-        for _, x in ipairs(pip) do
-            hl.dispatch(x)
-        end
-    end
-end)
-
 hl.bind(vars.kbPinWindow,                hl.dsp.window.pin())
 hl.bind(vars.kbWindowFullscreen,         hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(vars.kbWindowBorderedFullscreen, hl.dsp.window.fullscreen({ mode = "maximized" }))
