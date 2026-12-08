@@ -180,19 +180,18 @@ git clone https://github.com/Kriidrah/nvim-config.git ~/.config/nvim
 sudo git clone https://github.com/Kriidrah/arch-install.git
 cd arch-install
 ```
-
-## Greeter
-
-```Zsh
-sudo cp /etc/greetd/config.toml /etc/greetd/config.toml.old
-sudo cp greetd/* /etc/greetd/
-```
 ## Hyprland
 
 ```Zsh
 mkdir -p ~/.config/hypr
 cp -r hypr/* ~/.config/hypr/
 ```
+
+## Ly
+
+```Zsh
+sudo systemctl enable ly@tty1
+sudo systemctl disable getty@tty1
 
 ## Hyprpaper
 
