@@ -75,6 +75,8 @@ lvcreate -l 100%FREE -n lvmhome vg0
 
 ```Zsh
 cryptsetup luksFormat --pbkdf pbkdf2 /dev/vg0/lvmroot
+dd bs=512 count=4 if=/dev/random iflag=fullblock | install -m 0600 /dev/stdin /mnt/etc/cryptsetup-keys.d/root.key
+cryptsetup luksAddKey /dev/vg0/lvmroot /mnt/etc/cryptsetup-keys.d/root.key
 cryptsetup open /dev/vg0/lvmroot root
 mkfs.btrfs /dev/mapper/root
 ```
@@ -236,7 +238,7 @@ systemctl enable NetworkManager
 ```Zsh
 nvim /etc/mkinitcpio.conf
 
-algif_skcipher
+MODULES=(algif_skcipher)
 ```
 
 ## Comment the HOOKS line
@@ -245,7 +247,7 @@ algif_skcipher
 
 ```Zsh
 nvim /etc/mkinitcpio.conf
-
+FILES=(/etc/cryptsetup-keys.d/root.key)
 HOOKS=(base systemd keyboard autodetect microcode modconf kms sd-vconsole block lvm2 sd-encrypt filesystems fsck)
 ```
 
