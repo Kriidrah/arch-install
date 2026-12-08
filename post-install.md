@@ -184,10 +184,10 @@ mv arch-install/hypr/* /etc/greetd"
 
 ## Hyprpaper
 
-### Move your wallpaper to /etc/hyprlogin/wallpaper.jpg
+### Move your wallpaper to /usr/share/backgrounds/greeter.jpg
 
 ```Zsh
-mv wallpaper.jpg /etc/hyprlogin/wallpaper.jpg
+mv wallpaper.jpg /usr/share/backgrounds/greeter.jpg
 ```
 
 ## Hypridle
