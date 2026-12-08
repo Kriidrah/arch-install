@@ -25,7 +25,7 @@ chsh -s /bin/zsh
 ```Zsh
 sudo nvim /etc/dnscrypt-proxy/dnscrypt-proxy.toml
 
-server_names = ['cloudflare']
+server_names = ['cloudflare-security', 'cloudflare-security-ipv6']
 dnscrypt_servers = false
 require_dnssec = true
 http3 = true
