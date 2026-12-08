@@ -283,14 +283,6 @@ GRUB_TIMEOUT_STYLE=hidden
 GRUB_DISABLE_OS_PROBER=false
 ```
 
-## Add a theme to GRUB
-
-```Zsh
-git clone https://github.com/vinceliuice/grub2-themes.git
-chmod +x grub2-themes/install.sh && ./grub2-themes/install.sh -b -t stylish
-rm -rf grub2-themes
-```
-
 ## Install the GRUB bootloader
 
 ```Zsh
@@ -301,6 +293,17 @@ grub-install --target=x86_64-efi --efi-directory=/efi --bootloader-id=GRUB
 
 ```Zsh
 grub-mkconfig -o /boot/grub/grub.cfg
+```
+
+## Add a theme to GRUB
+
+```Zsh
+git clone https://github.com/vinceliuice/grub2-themes.git
+cd grub2-themes
+chmod +x install.sh
+./install.sh -b -t stylish
+cd ..
+rm -rf grub2-themes
 ```
 
 # Final steps
