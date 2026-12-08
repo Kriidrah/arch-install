@@ -159,7 +159,7 @@ VBoxClient-all
 # mpv
 
 ```Zsh
-mkdir ~/.config/mpv
+mkdir -R ~/.config/mpv
 git clone https://github.com/flowerey/flower-mpv-config.git
 cp flower-mpv-config/portable_config/. ~/.config/mpv
 rm -rf flower-mpv-config
@@ -168,7 +168,7 @@ rm -rf flower-mpv-config
 # Neovim
 
 ```Zsh
-mkdir ~/.config/nvim
+mkdir -R ~/.config/nvim
 git clone https://github.com/Kriidrah/nvim-config.git ~/.config/nvim
 ```
 
@@ -189,6 +189,7 @@ sudo cp arch-install/greetd/* /etc/greetd/
 ## Hyprland
 
 ```Zsh
+mkdir -R ~/.config/hypr
 cp -r arch-install/hypr/* ~/.config/hypr/
 ```
 
