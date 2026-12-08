@@ -279,7 +279,6 @@ nvim /etc/default/grub
 GRUB_CMDLINE_LINUX_DEFAULT="rw quiet splash"
 GRUB_PRELOAD_MODULES="part_gpt cryptodisk luks lvm btrfs"
 GRUB_ENABLE_CRYPTODISK=y
-GRUB_TIMEOUT_STYLE=hidden
 GRUB_DISABLE_OS_PROBER=false
 ```
 
