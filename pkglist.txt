@@ -25,7 +25,7 @@ imagemagick
 ttf-hack-nerd
 upower
 power-profiles-daemon
-
+cmatrix
 
 nmap
 dog
@@ -104,3 +104,5 @@ qt5-wayland
 qt6-wayland
 copyq
 flameshot
+brightnessctl
+playerctl
