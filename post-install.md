@@ -198,7 +198,7 @@ cp -r arch-install/hypr/* ~/.config/hypr/
 ### Move your wallpaper to /usr/share/backgrounds/greeter.jpg
 
 ```Zsh
-mv wallpaper.jpg /usr/share/backgrounds/greeter.jpg
+mv wallpaper.jpg /etc/greetd/wallpaper.jpg
 ```
 
 ## Hypridle
