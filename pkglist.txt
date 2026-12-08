@@ -93,6 +93,7 @@ hyprcursor
 xdg-desktop-portal-hyprland
 hyprpolkitagent
 greetd
+greetd-regreet
 hyprlauncher
 ghostty
 tmux
