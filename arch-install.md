@@ -51,21 +51,9 @@ sgdisk -n=2:0:0 -t=2:8E00 -c=2:LVM /dev/nvme0n1
 
 # Prepare the logical volumes
 
-## Create a physical volume
-
 ```Zsh
 pvcreate /dev/nvme0n1p5
-```
-
-## Create a volume group
-
-```Zsh
 vgcreate vg0 /dev/nvme0n1p5
-```
-
-## Create the logical volumes
-
-```Zsh
 lvcreate -L 4GiB -n lvmswap vg0
 lvcreate -L 60GiB -n lvmroot vg0
 lvcreate -l 100%FREE -n lvmhome vg0
@@ -196,10 +184,6 @@ locale-gen
 nvim /etc/locale.conf
 
 LANG=en_US.UTF-8
-LANGUAGE=en_US.UTF-8:de_DE.UTF-8
-LC_TIME=de_DE.UTF-8
-LC_COLLATE=C.UTF-8
-LC_MEASUREMENT=de_DE.UTF-8
 ```
 
 ## Set the console keyboard layout 
@@ -233,20 +217,12 @@ systemctl enable NetworkManager
 
 # Initramfs
 
-## Edit configuration file and add algif_skcipher to MODULES
+## Edit configuration file
 
 ```Zsh
 nvim /etc/mkinitcpio.conf
 
 MODULES=(algif_skcipher)
-```
-
-## Comment the HOOKS line
-
-## Change build hooks 
-
-```Zsh
-nvim /etc/mkinitcpio.conf
 FILES=(/etc/cryptsetup-keys.d/root.key)
 HOOKS=(base systemd keyboard autodetect microcode modconf kms sd-vconsole block lvm2 sd-encrypt filesystems fsck)
 ```
@@ -324,33 +300,12 @@ grub-mkconfig -o /boot/grub/grub.cfg
 
 # Final steps
 
-## Exit the chroot
-
 ```Zsh
 exit
-```
-## Unmount all partitions
-
-```Zsh
 umount -R /mnt
-```
-
-## Close LUKS containers
-
-```Zsh
 cryptsetup close root
 cryptsetup close home
 cryptsetup close shared     # Only if created and opened
-```
-
-## Deactivate the volume group
-
-```Zsh
 vgchange -an vg0
-```
-
-## Reboot
-
-```Zsh
 reboot
 ```
