@@ -179,7 +179,7 @@ sudo mv arch-install/hypr/config.toml /etc/greetd/config.toml
 ## Hyprland
 
 ```Zsh
-mv arch-install/hypr/* /etc/hyprlogin"
+mv arch-install/hypr/* /etc/greetd"
 ```
 
 ## Hyprpaper
