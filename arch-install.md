@@ -109,10 +109,10 @@ mount --mkdir /dev/mapper/home /mnt/home
 ```Zsh
 nvim /mnt/etc/crypttab
 
-root        /dev/vg0/cryptroot     none            x-initrd.attach
-swap        /dev/vg0/cryptswap     /dev/urandom    swap,cipher=aes-xts-plain64,size=512,sector-size=512
-home        /dev/vg0/crypthome     none
-veracrypt1  PARTUUID=<PARTUUID>    /dev/null       noauto,tcrypt-veracrypt,tcrypt-keyfile=/etc/cryptsetup-keys.d/shared.key
+root        /dev/vg0/cryptroot   none            x-initrd.attach
+swap        /dev/vg0/cryptswap   /dev/urandom    swap,cipher=aes-xts-plain64,size=512,sector-size=512
+home        /dev/vg0/crypthome   none
+veracrypt1  PARTLABEL=VERACRYPT  /dev/null       noauto,tcrypt-veracrypt,tcrypt-keyfile=/etc/cryptsetup-keys.d/shared.key
 ```
 
 # Fstab
@@ -125,10 +125,10 @@ veracrypt1  PARTUUID=<PARTUUID>    /dev/null       noauto,tcrypt-veracrypt,tcryp
 ```Zsh
 nvim /mnt/etc/fstab
 
-/dev/mapper/root        /                           btrfs       defaults                                                                                                                            0   0
-PARTUUID=<PARTUUID>     /efi                        vfat        defaults,nodev,nosuid,noexec,umask=0077                                                                                             0   2
-/dev/mapper/swap        none                        swap        defaults                                                                                                                            0   0
-/dev/mapper/home        /home                       btrfs       defaults,nofail,nodev,nosuid,x-systemd.device-timeout=0                                                                             0   2
+/dev/mapper/root        /                           btrfs       defaults                                                                                                                                                0   0
+PARTLABEL=EFI           /efi                        vfat        defaults,nodev,nosuid,noexec,umask=0077                                                                                                                 0   2
+/dev/mapper/swap        none                        swap        defaults                                                                                                                                                0   0
+/dev/mapper/home        /home                       btrfs       defaults,nofail,nodev,nosuid,x-systemd.device-timeout=0                                                                                                 0   2
 /dev/mapper/veracrypt1  /mnt/shared                 exfat       defaults,nofail,noauto,x-systemd.automount,x-systemd.device-timeout=0,nodev,nosuid,noexec,uid=1000,gid=1000,umask=0077              0   2
 ```
 
