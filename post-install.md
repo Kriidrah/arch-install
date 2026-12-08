@@ -196,7 +196,7 @@ cp -r hypr/* ~/.config/hypr/
 
 ## Hyprpaper
 
-### Move your wallpaper to /usr/share/backgrounds/greeter.jpg
+### Move your wallpaper
 
 ```Zsh
 mv wallpaper.jpg /etc/greetd/wallpaper.jpg
