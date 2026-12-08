@@ -169,11 +169,11 @@ git clone https://github.com/Kriidrah/nvim-config.git ~/.config/nvim
 sudo git clone https://github.com/Kriidrah/arch-install.git 
 ```
 
-## Greetd
+## Greetd / Regreet
 
 ```Zsh
 sudo cp /etc/greetd/config.toml /etc/greetd/config.toml.old
-sudo mv arch-install/hypr/config.toml /etc/greetd/config.toml
+sudo mv arch-install/hypr/*.toml /etc/greetd
 ```
 
 ## Hyprland
