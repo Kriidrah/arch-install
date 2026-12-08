@@ -85,6 +85,7 @@ virtualbox
 virtualbox-host-dkms
 
 hyprland
+ly
 hyprpaper
 hypridle
 hyprlock
@@ -92,8 +93,6 @@ hyprshutdown
 hyprcursor
 xdg-desktop-portal-hyprland
 hyprpolkitagent
-greetd
-greetd-regreet
 hyprlauncher
 ghostty
 tmux
