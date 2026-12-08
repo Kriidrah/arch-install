@@ -63,8 +63,6 @@ lvcreate -l 100%FREE -n crypthome vg0
 
 ```Zsh
 cryptsetup luksFormat --pbkdf pbkdf2 /dev/vg0/cryptroot
-dd bs=512 count=4 if=/dev/random iflag=fullblock | install -m 0600 /dev/stdin /mnt/etc/cryptsetup-keys.d/root.key
-cryptsetup luksAddKey /dev/vg0/cryptroot /mnt/etc/cryptsetup-keys.d/root.key
 cryptsetup open /dev/vg0/cryptroot root
 mkfs.btrfs /dev/mapper/root
 ```
@@ -82,6 +80,13 @@ mount --mkdir /dev/nvme0n1p1 /mnt/efi
 
 ```Zsh
 pacstrap -K /mnt base linux linux-firmware intel-ucode networkmanager wpa_supplicant man-db man-pages texinfo grub os-prober efibootmgr sudo reflector cryptsetup lvm2 veracrypt btrfs-progs exfatprogs git libpwquality dnscrypt-proxy mesa vulkan-intel intel-media-driver zsh zsh-completions zsh-autosuggestions neovim terminus-font
+```
+
+# Create a keyfile to unlock the root partition in the initramfs
+
+```Zsh
+dd bs=512 count=4 if=/dev/random iflag=fullblock | install -m 0600 /dev/stdin /mnt/etc/cryptsetup-keys.d/root.key
+cryptsetup luksAddKey /dev/vg0/cryptroot /mnt/etc/cryptsetup-keys.d/root.key
 ```
 
 # Create, format, mount the home partition
