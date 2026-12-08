@@ -173,12 +173,12 @@ sudo git clone https://github.com/Kriidrah/arch-install.git
 
 ```Zsh
 sudo cp /etc/greetd/config.toml /etc/greetd/config.toml.old
-sudo cv arch-install/greetd/* /etc/greetd
+sudo cp arch-install/greetd/* /etc/greetd/
 ```
 ## Hyprland
 
 ```Zsh
-cp arch-install/hypr/* ~/.config/hypr
+cp -r arch-install/hypr/* ~/.config/hypr/
 ```
 
 ## Hyprpaper
