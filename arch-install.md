@@ -54,18 +54,18 @@ sgdisk -n=2:0:0 -t=2:8E00 -c=2:LVM /dev/nvme0n1
 ```Zsh
 pvcreate /dev/nvme0n1p5
 vgcreate vg0 /dev/nvme0n1p5
-lvcreate -L 4GiB -n lvmswap vg0
-lvcreate -L 60GiB -n lvmroot vg0
-lvcreate -l 100%FREE -n lvmhome vg0
+lvcreate -L 4GiB -n cryptswap vg0
+lvcreate -L 60GiB -n cryptroot vg0
+lvcreate -l 100%FREE -n crypthome vg0
 ```
 
 # Create and format the root partition
 
 ```Zsh
-cryptsetup luksFormat --pbkdf pbkdf2 /dev/vg0/lvmroot
+cryptsetup luksFormat --pbkdf pbkdf2 /dev/vg0/cryptroot
 dd bs=512 count=4 if=/dev/random iflag=fullblock | install -m 0600 /dev/stdin /mnt/etc/cryptsetup-keys.d/root.key
-cryptsetup luksAddKey /dev/vg0/lvmroot /mnt/etc/cryptsetup-keys.d/root.key
-cryptsetup open /dev/vg0/lvmroot root
+cryptsetup luksAddKey /dev/vg0/cryptroot /mnt/etc/cryptsetup-keys.d/root.key
+cryptsetup open /dev/vg0/cryptroot root
 mkfs.btrfs /dev/mapper/root
 ```
 
@@ -88,8 +88,8 @@ pacstrap -K /mnt base linux linux-firmware intel-ucode networkmanager wpa_suppli
 
 ```Zsh
 dd bs=512 count=4 if=/dev/random iflag=fullblock | install -m 600 /dev/stdin /mnt/etc/cryptsetup-keys.d/home.key
-cryptsetup luksFormat /dev/vg0/lvmhome /mnt/etc/cryptsetup-keys.d/home.key
-cryptsetup -d /mnt/etc/cryptsetup-keys.d/home.key open /dev/vg0/lvmhome home
+cryptsetup luksFormat /dev/vg0/crypthome /mnt/etc/cryptsetup-keys.d/home.key
+cryptsetup -d /mnt/etc/cryptsetup-keys.d/home.key open /dev/vg0/crypthome home
 mkfs.btrfs /dev/mapper/home
 mount --mkdir /dev/mapper/home /mnt/home
 ```
@@ -104,10 +104,10 @@ mount --mkdir /dev/mapper/home /mnt/home
 ```Zsh
 nvim /mnt/etc/crypttab
 
-root        /dev/vg0/lvmroot     none            x-initrd.attach
-swap        /dev/vg0/lvmswap     /dev/urandom    swap,cipher=aes-xts-plain64,size=512,sector-size=512
-home        /dev/vg0/lvmhome     none
-veracrypt1  PARTUUID=<PARTUUID>  /dev/null       noauto,tcrypt-veracrypt,tcrypt-keyfile=/etc/cryptsetup-keys.d/shared.key
+root        /dev/vg0/cryptroot     none            x-initrd.attach
+swap        /dev/vg0/cryptswap     /dev/urandom    swap,cipher=aes-xts-plain64,size=512,sector-size=512
+home        /dev/vg0/crypthome     none
+veracrypt1  PARTUUID=<PARTUUID>    /dev/null       noauto,tcrypt-veracrypt,tcrypt-keyfile=/etc/cryptsetup-keys.d/shared.key
 ```
 
 # Fstab
