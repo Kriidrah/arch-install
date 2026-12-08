@@ -2,5 +2,5 @@
 vt = 1
 
 [default_session]
-command = "start-hyprland -- --config /etc/hyprlogin/hyprland-greeter.lua"
+command = "start-hyprland -- --config /etc/hyprlogin/hyprland.lua"
 user = "greeter"
