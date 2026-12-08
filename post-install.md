@@ -60,11 +60,11 @@ sudo systemctl enable --now dnscrypt-proxy.service
 
 ```Zsh
 sudo pacman -S base-devel 
-sudo git clone https://aur.archlinux.org/paru.git
-sudo cd paru
+git clone https://aur.archlinux.org/paru.git
+cd paru
 makepkg -si
 cd ..
-sudo rm -rf paru
+rm -rf paru
 paru -S paru
 ```
 
