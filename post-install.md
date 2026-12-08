@@ -56,6 +56,17 @@ options edns0
 sudo systemctl enable --now dnscrypt-proxy.service
 ```
 
+## Reflector
+
+```Zsh
+nvim sudo /etc/xdg/reflector/reflector.conf
+
+--country <Country1,Country2,...>
+--latest 20
+
+sudo systemctl start reflector
+```
+
 # Install paru
 
 ```Zsh
