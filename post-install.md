@@ -180,6 +180,7 @@ git clone https://github.com/Kriidrah/nvim-config.git ~/.config/nvim
 sudo git clone https://github.com/Kriidrah/arch-install.git
 cd arch-install
 ```
+
 ## Hyprland
 
 ```Zsh
