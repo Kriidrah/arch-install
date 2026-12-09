@@ -20,10 +20,6 @@ return {
     activeWindowBorderColour   = "rgba(" .. scheme.primary .. "ff)",
     inactiveWindowBorderColour = "rgba(" .. scheme.onSurfaceVariant .. "ff)",
 
-    -- Misc
-    cursorTheme                = "Bibata-Modern-Ice",
-    cursorSize                 = "24",
-
     ---- KEYBINDS ----
 
     -- Modifier only, the actual binds will be mod + 0-9.
