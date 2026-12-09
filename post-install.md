@@ -203,8 +203,6 @@ sudo systemctl disable getty@tty1
 mv wallpaper.jpg ~/.config/hypr/wallpaper.jpg
 ```
 
-## Hypridle
-
 ## Hyprcursor
 
 ```Zsh
@@ -231,3 +229,6 @@ nvim ~/.config/waybar/modules/clock.jsonc
   }
 }
 ```
+
+## Hypridle
+## Hyprlock
