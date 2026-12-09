@@ -214,7 +214,7 @@ paru -S bibata-cursor-theme-bin
 ## waybar
 
 ```Zsh
-mv waybar ~/.config/
+cp -r waybar ~/.config/
 ```
 
 ### Edit the timezone
