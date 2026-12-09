@@ -86,7 +86,7 @@ virtualbox-host-dkms
 
 hyprland
 ly
-hyprpaper
+swaybg
 hypridle
 hyprlock
 hyprshutdown
