@@ -192,6 +192,7 @@ cp -r hypr/* ~/.config/hypr/
 ```Zsh
 sudo systemctl enable ly@tty1
 sudo systemctl disable getty@tty1
+```
 
 ## Hyprpaper
 
