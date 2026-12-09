@@ -5,7 +5,7 @@
 local vars = require("../variables")
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("hyprctl setcursor HYPRCURSOR_THEME HYPRCURSOR_SIZE")
+    hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")
     hl.exec_cmd(vars.terminal)
     hl.exec_cmd("nm-applet")
     hl.exec_cmd("waybar")
