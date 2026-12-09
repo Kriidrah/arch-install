@@ -5,8 +5,8 @@
 local vars = require("../variables")
 
 -- Mouse cursor
-hl.env("HYPRCURSOR_THEME", vars.cursorTheme)
-hl.env("HYPRCURSOR_SIZE", vars.cursorSize)
+hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
+hl.env("HYPRCURSOR_SIZE", "24")
 
 -- Qt
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
