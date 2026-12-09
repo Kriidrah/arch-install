@@ -208,9 +208,7 @@ mv wallpaper.jpg ~/.config/hypr/wallpaper.jpg
 ## Hyprcursor
 
 ```Zsh
-wget https://github.com/ful1e5/Bibata_Cursor/releases/latest/download/Bibata-Modern-Ice.tar.xz
-mkdir -p ~/.local/share/icons
-tar -xJf Bibata-Modern-Ice.tar.xz -C ~/.local/share/icons
+paru -S bibata-cursor-theme-bin
 ```
 
 ## waybar
