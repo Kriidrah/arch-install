@@ -198,7 +198,7 @@ sudo systemctl disable getty@tty1
 ### Move your wallpaper
 
 ```Zsh
-mv wallpaper.jpg /etc/greetd/wallpaper.jpg
+mv wallpaper.jpg ~/.config/hypr/wallpaper.jpg
 ```
 
 ## Hypridle
