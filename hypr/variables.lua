@@ -21,7 +21,7 @@ return {
     inactiveWindowBorderColour = "rgba(" .. scheme.onSurfaceVariant .. "ff)",
 
     -- Misc
-    cursorTheme                = "Bibata-Original-Classic",
+    cursorTheme                = "Bibata-Modern-Ice",
     cursorSize                 = "24",
 
     ---- KEYBINDS ----
