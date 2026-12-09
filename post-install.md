@@ -212,3 +212,18 @@ paru -S bibata-cursor-theme-bin
 ```
 
 ## waybar
+
+### Edit the timezone
+
+```Zsh
+nvim ~/.config/hypr/waybar/modules/clock.jsonc
+
+{
+  "clock": {
+    "timezone": "REGION/CITY",
+    "format": "󰃱 <span size='11pt'>{:%H.%M }</span>",
+    "format-alt": "󰃱 <span size='11pt'>{:%d %B %Y}</span>",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>"
+  }
+}
+```
