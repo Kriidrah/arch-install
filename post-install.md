@@ -211,13 +211,13 @@ mv wallpaper.jpg ~/.config/hypr/wallpaper.jpg
 paru -S bibata-cursor-theme-bin
 ```
 
-## waybar
+## Waybar
 
 ```Zsh
 cp -r waybar ~/.config/
 ```
 
-### Edit the timezone
+### Edit the timezone
 
 ```Zsh
 nvim ~/.config/waybar/modules/clock.jsonc
