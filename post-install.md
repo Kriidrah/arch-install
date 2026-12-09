@@ -213,10 +213,14 @@ paru -S bibata-cursor-theme-bin
 
 ## waybar
 
+```Zsh
+mv waybar ~/.config/
+```
+
 ### Edit the timezone
 
 ```Zsh
-nvim ~/.config/hypr/waybar/modules/clock.jsonc
+nvim ~/.config/waybar/modules/clock.jsonc
 
 {
   "clock": {
