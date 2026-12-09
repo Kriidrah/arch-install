@@ -106,3 +106,4 @@ flameshot
 brightnessctl
 playerctl
 pavucontrol
+network-manager-applet
