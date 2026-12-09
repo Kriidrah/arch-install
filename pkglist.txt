@@ -105,3 +105,4 @@ copyq
 flameshot
 brightnessctl
 playerctl
+pavucontrol
